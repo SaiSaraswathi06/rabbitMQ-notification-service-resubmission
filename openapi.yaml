@@ -1,0 +1,12 @@
+openapi: 3.0.0
+info:
+  title: Notification API
+  version: 1.0.0
+
+paths:
+  /notify:
+    post:
+      summary: Send notification
+      responses:
+        "202":
+          description: Notification accepted

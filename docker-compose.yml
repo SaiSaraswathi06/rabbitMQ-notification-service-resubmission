@@ -1,0 +1,25 @@
+version: "3"
+
+services:
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+  api-service:
+    build: ./api-service
+    env_file:
+      - .env.example
+    depends_on:
+      - rabbitmq
+    ports:
+      - "4000:3000"
+
+  worker-service:
+    build: ./worker-service
+    env_file:
+      - .env.example
+    depends_on:
+      - rabbitmq
